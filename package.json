@@ -1,0 +1,12 @@
+{
+  "name": "urban-observer",
+  "version": "1.0.0",
+  "description": "Glitchy live data visualization for Urban Observatory sensors",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

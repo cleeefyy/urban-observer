@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Observer / Newcastle</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-brand">
+                <h1>Urban Observer</h1>
+                <span class="header-location">Newcastle upon Tyne</span>
+            </div>
+            <div class="header-meta">
+                <div class="live-indicator">
+                    <span class="live-dot"></span>
+                    <span id="status-text">Connecting</span>
+                </div>
+                <time id="clock" class="clock">--:--:--</time>
+            </div>
+        </header>
+
+        <div class="main">
+            <nav class="sidebar">
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">Categories</h2>
+                    <div id="category-filters" class="category-filters">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="sidebar-section">
+                    <h2 class="sidebar-title">View</h2>
+                    <div class="view-options">
+                        <button class="view-btn active" data-view="radial">Radial</button>
+                        <button class="view-btn" data-view="grid">Grid</button>
+                        <button class="view-btn" data-view="stream">Stream</button>
+                    </div>
+                </div>
+                <div class="sidebar-section sidebar-stats">
+                    <h2 class="sidebar-title">Overview</h2>
+                    <div class="stat-item">
+                        <span class="stat-label">Active Sensors</span>
+                        <span id="stat-sensors" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Data Points</span>
+                        <span id="stat-points" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Last Update</span>
+                        <span id="stat-update" class="stat-value">--</span>
+                    </div>
+                </div>
+            </nav>
+
+            <main class="canvas-area">
+                <div id="canvas-container"></div>
+                <div id="tooltip" class="tooltip hidden"></div>
+            </main>
+
+            <aside class="detail-panel">
+                <div class="detail-header">
+                    <h2 class="detail-title">Sensor Detail</h2>
+                    <span id="detail-hint" class="detail-hint">Hover over a sensor</span>
+                </div>
+                <div id="detail-content" class="detail-content">
+                    <div class="detail-placeholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M12 6v6l4 2"/>
+                        </svg>
+                        <p>Select a sensor to view live readings and details</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+
+        <footer class="footer">
+            <span>Data: Newcastle Urban Observatory</span>
+            <span id="data-mode">Mock Data</span>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+    <script src="sketch.js"></script>
+</body>
+</html>
